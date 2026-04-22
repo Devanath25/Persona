@@ -1,0 +1,540 @@
+{
+  "meta": {
+    "version": "1.0",
+    "name": "Daily Reflection Tree",
+    "description": "A deterministic end-of-day reflection tool built on three psychological axes: Locus (Victim↔Victor), Orientation (Entitlement↔Contribution), Radius (Self-Centric↔Altrocentric).",
+    "axes": ["locus", "orientation", "radius"]
+  },
+  "nodes": [
+    {
+      "id": "START",
+      "parentId": null,
+      "type": "start",
+      "text": "Good evening. Before the day gets away from you — let's spend five minutes with it. No scores. No grades. Just a conversation.",
+      "options": [],
+      "target": "A1_OPEN",
+      "signal": null
+    },
+
+    {
+      "id": "A1_OPEN",
+      "parentId": "START",
+      "type": "question",
+      "text": "If today were a weather report, what would it be?",
+      "options": ["Clear skies — things went my way", "Partly cloudy — ups and downs", "Stormy — everything felt like friction", "Foggy — I couldn't find my footing"],
+      "target": null,
+      "signal": null
+    },
+    {
+      "id": "A1_D1",
+      "parentId": "A1_OPEN",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=Clear skies — things went my way:A1_Q_GOOD",
+        "answer=Partly cloudy — ups and downs:A1_Q_MIXED",
+        "answer=Stormy — everything felt like friction:A1_Q_HARD",
+        "answer=Foggy — I couldn't find my footing:A1_Q_HARD"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_Q_GOOD",
+      "parentId": "A1_D1",
+      "type": "question",
+      "text": "You said today felt like clear skies. When things went your way, what do you think drove that?",
+      "options": ["I prepared and followed through", "The team or timing came together", "Honestly, I got lucky today", "I made a good call in the moment"],
+      "target": null,
+      "signal": null
+    },
+    {
+      "id": "A1_D2_GOOD",
+      "parentId": "A1_Q_GOOD",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=I prepared and followed through:A1_R_INT",
+        "answer=I made a good call in the moment:A1_R_INT",
+        "answer=The team or timing came together:A1_R_EXT",
+        "answer=Honestly, I got lucky today:A1_R_EXT"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_Q_MIXED",
+      "parentId": "A1_D1",
+      "type": "question",
+      "text": "Today had its ups and downs. When the harder moments hit, what was your first move?",
+      "options": ["I asked myself what I could actually change", "I tried to push through on my own", "I waited to see if things would sort themselves out", "I looked for who or what was in the way"],
+      "target": null,
+      "signal": null
+    },
+    {
+      "id": "A1_D2_MIXED",
+      "parentId": "A1_Q_MIXED",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=I asked myself what I could actually change:A1_R_INT",
+        "answer=I tried to push through on my own:A1_R_INT",
+        "answer=I waited to see if things would sort themselves out:A1_R_EXT",
+        "answer=I looked for who or what was in the way:A1_R_EXT"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_Q_HARD",
+      "parentId": "A1_D1",
+      "type": "question",
+      "text": "Rough day. When the friction came, where did your attention go first?",
+      "options": ["To what I could still do, even in a limited way", "To how unfair or avoidable this was", "To getting through it without making things worse", "To figuring out whose call it was to fix it"],
+      "target": null,
+      "signal": null
+    },
+    {
+      "id": "A1_D2_HARD",
+      "parentId": "A1_Q_HARD",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=To what I could still do, even in a limited way:A1_R_INT",
+        "answer=To getting through it without making things worse:A1_R_INT",
+        "answer=To how unfair or avoidable this was:A1_R_EXT",
+        "answer=To figuring out whose call it was to fix it:A1_R_EXT"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_Q2",
+      "parentId": null,
+      "type": "question",
+      "text": "Think of one specific moment today where something didn't go as planned. In that moment, what was in your hands?",
+      "options": ["More than I used — I had options I didn't take", "Exactly what I used — I played it right", "Very little — the situation was beyond me", "I'm not sure — I didn't stop to think about it"],
+      "target": null,
+      "signal": null
+    },
+    {
+      "id": "A1_D3",
+      "parentId": "A1_Q2",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=More than I used — I had options I didn't take:A1_R_INT",
+        "answer=Exactly what I used — I played it right:A1_R_INT",
+        "answer=Very little — the situation was beyond me:A1_R_EXT",
+        "answer=I'm not sure — I didn't stop to think about it:A1_R_EXT"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_R_INT",
+      "parentId": null,
+      "type": "reflection",
+      "text": "There's a thread running through what you've described — you stayed in the driver's seat, at least part of the time. That's not about optimism. It's about noticing where your hands were on the wheel, even when the road was rough. That's the foundation everything else gets built on.",
+      "options": [],
+      "target": "A1_Q2",
+      "signal": "locus:internal"
+    },
+    {
+      "id": "A1_R_EXT",
+      "parentId": null,
+      "type": "reflection",
+      "text": "You're describing a day where circumstances had a lot of weight. That's real — not every situation bends to individual will. But somewhere in today, even in a small corner, you made a call. Maybe it was how you responded to someone. Maybe it was what you let go of. It counts.",
+      "options": [],
+      "target": "A1_Q2",
+      "signal": "locus:external"
+    },
+
+    {
+      "id": "BRIDGE_1_2",
+      "parentId": null,
+      "type": "bridge",
+      "text": "You've looked at how today happened *to* you and *through* you. Now let's look at what you brought to it.",
+      "options": [],
+      "target": "A2_OPEN",
+      "signal": null
+    },
+
+    {
+      "id": "A2_OPEN",
+      "parentId": "BRIDGE_1_2",
+      "type": "question",
+      "text": "Think about the interactions you had today. Which of these comes closest to the truth?",
+      "options": ["I was mostly giving — energy, help, attention", "It was a fair trade — I gave and received roughly equally", "I was mostly drawing on others — I needed more than I offered", "I did my part, nothing more, nothing less"],
+      "target": null,
+      "signal": null
+    },
+    {
+      "id": "A2_D1",
+      "parentId": "A2_OPEN",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=I was mostly giving — energy, help, attention:A2_Q_CONTRIB",
+        "answer=It was a fair trade — I gave and received roughly equally:A2_Q_MIXED",
+        "answer=I was mostly drawing on others — I needed more than I offered:A2_Q_ENTITLE",
+        "answer=I did my part, nothing more, nothing less:A2_Q_MIXED"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_Q_CONTRIB",
+      "parentId": "A2_D1",
+      "type": "question",
+      "text": "You gave a lot today. Was there a moment where you gave something you didn't have to?",
+      "options": ["Yes — I helped someone with something outside my scope", "Yes — I did something unglamorous so the team could move", "Not really — I gave within my role, which is enough", "I'm not sure I can name a specific moment"],
+      "target": null,
+      "signal": null
+    },
+    {
+      "id": "A2_D2_CONTRIB",
+      "parentId": "A2_Q_CONTRIB",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=Yes — I helped someone with something outside my scope:A2_R_CONTRIB",
+        "answer=Yes — I did something unglamorous so the team could move:A2_R_CONTRIB",
+        "answer=Not really — I gave within my role, which is enough:A2_R_NEUTRAL",
+        "answer=I'm not sure I can name a specific moment:A2_R_NEUTRAL"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_Q_MIXED",
+      "parentId": "A2_D1",
+      "type": "question",
+      "text": "Think about a moment today where you wanted recognition, credit, or resources. How did it go?",
+      "options": ["I got what I needed and it felt fair", "I got less than I expected and it stung a little", "I didn't need anything specific — I just showed up", "I realized I was focused more on getting credit than getting results"],
+      "target": null,
+      "signal": null
+    },
+    {
+      "id": "A2_D2_MIXED",
+      "parentId": "A2_Q_MIXED",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=I got what I needed and it felt fair:A2_R_NEUTRAL",
+        "answer=I didn't need anything specific — I just showed up:A2_R_CONTRIB",
+        "answer=I got less than I expected and it stung a little:A2_R_ENTITLE",
+        "answer=I realized I was focused more on getting credit than getting results:A2_R_ENTITLE"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_Q_ENTITLE",
+      "parentId": "A2_D1",
+      "type": "question",
+      "text": "It sounds like today asked a lot of you. When you think about what the day owed you versus what you owed the day — where did the balance feel off?",
+      "options": ["I worked hard and wasn't recognized for it", "I needed support and didn't get it", "Others seemed to do less but get more", "I'm not sure — I just felt the effort wasn't worth it"],
+      "target": null,
+      "signal": null
+    },
+    {
+      "id": "A2_D2_ENTITLE",
+      "parentId": "A2_Q_ENTITLE",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=I worked hard and wasn't recognized for it:A2_R_ENTITLE",
+        "answer=I needed support and didn't get it:A2_R_ENTITLE",
+        "answer=Others seemed to do less but get more:A2_R_ENTITLE",
+        "answer=I'm not sure — I just felt the effort wasn't worth it:A2_R_NEUTRAL"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_Q2",
+      "parentId": null,
+      "type": "question",
+      "text": "Here's a harder question: Did you do anything today that no one will notice or credit you for?",
+      "options": ["Yes — and I'm glad I did it", "Yes — and honestly, it bothers me a little that no one noticed", "No — I don't think so", "I don't think I had the bandwidth for that today"],
+      "target": null,
+      "signal": null
+    },
+    {
+      "id": "A2_D3",
+      "parentId": "A2_Q2",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=Yes — and I'm glad I did it:A2_R_CONTRIB",
+        "answer=No — I don't think so:A2_R_NEUTRAL",
+        "answer=I don't think I had the bandwidth for that today:A2_R_NEUTRAL",
+        "answer=Yes — and honestly, it bothers me a little that no one noticed:A2_R_ENTITLE"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_R_CONTRIB",
+      "parentId": null,
+      "type": "reflection",
+      "text": "You gave something today without keeping score. That's not a small thing — discretionary effort, the kind that isn't tracked in any system, is usually the thing that moves teams forward. The fact that you noticed it matters less than the fact that you did it.",
+      "options": [],
+      "target": "A2_Q2",
+      "signal": "orientation:contribution"
+    },
+    {
+      "id": "A2_R_NEUTRAL",
+      "parentId": null,
+      "type": "reflection",
+      "text": "You held your ground today — did what was yours to do. There's integrity in that. The question worth sitting with: was there a moment where something extra was available, and you chose not to reach for it? Not judgment — just noticing.",
+      "options": [],
+      "target": "A2_Q2",
+      "signal": "orientation:neutral"
+    },
+    {
+      "id": "A2_R_ENTITLE",
+      "parentId": null,
+      "type": "reflection",
+      "text": "You're noticing a gap between what you put in and what came back. That's human — it happens. But here's what's worth examining: when that ledger feels unbalanced, it tends to narrow our focus inward. And when our focus narrows inward, we stop seeing the places where we could give something. It's a loop worth interrupting.",
+      "options": [],
+      "target": "A2_Q2",
+      "signal": "orientation:entitlement"
+    },
+
+    {
+      "id": "BRIDGE_2_3",
+      "parentId": null,
+      "type": "bridge",
+      "text": "You've looked at your own agency and what you contributed. Now — let's widen the frame. Who else was in your day?",
+      "options": [],
+      "target": "A3_OPEN",
+      "signal": null
+    },
+
+    {
+      "id": "A3_OPEN",
+      "parentId": "BRIDGE_2_3",
+      "type": "question",
+      "text": "When you replay today in your head, whose experience other than your own comes to mind?",
+      "options": ["No one specific — today was mostly about my own work", "A colleague who seemed to be having a hard time", "The team as a whole — we were all in it together", "The person on the other end — a client, user, or stakeholder"],
+      "target": null,
+      "signal": null
+    },
+    {
+      "id": "A3_D1",
+      "parentId": "A3_OPEN",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=No one specific — today was mostly about my own work:A3_Q_SELF",
+        "answer=A colleague who seemed to be having a hard time:A3_Q_OTHER",
+        "answer=The team as a whole — we were all in it together:A3_Q_TEAM",
+        "answer=The person on the other end — a client, user, or stakeholder:A3_Q_BEYOND"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A3_Q_SELF",
+      "parentId": "A3_D1",
+      "type": "question",
+      "text": "That's honest. Today was heads-down. If there was someone near you today — a colleague, a report, even someone passing in the hall — did you get a read on how they were doing?",
+      "options": ["I noticed someone was off but didn't act on it", "I was too focused to pick up on much around me", "I did check in with someone briefly", "I don't think I was in a position to notice — my own plate was full"],
+      "target": null,
+      "signal": null
+    },
+    {
+      "id": "A3_D2_SELF",
+      "parentId": "A3_Q_SELF",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=I did check in with someone briefly:A3_R_ALTRO",
+        "answer=I noticed someone was off but didn't act on it:A3_R_MID",
+        "answer=I was too focused to pick up on much around me:A3_R_SELF",
+        "answer=I don't think I was in a position to notice — my own plate was full:A3_R_SELF"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A3_Q_OTHER",
+      "parentId": "A3_D1",
+      "type": "question",
+      "text": "You noticed a colleague struggling. What did you do with that?",
+      "options": ["I reached out and offered something — time, help, a word", "I noticed but stayed in my lane — it wasn't my place", "I made a mental note to follow up later", "I absorbed their stress without meaning to"],
+      "target": null,
+      "signal": null
+    },
+    {
+      "id": "A3_D2_OTHER",
+      "parentId": "A3_Q_OTHER",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=I reached out and offered something — time, help, a word:A3_R_ALTRO",
+        "answer=I made a mental note to follow up later:A3_R_ALTRO",
+        "answer=I noticed but stayed in my lane — it wasn't my place:A3_R_MID",
+        "answer=I absorbed their stress without meaning to:A3_R_MID"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A3_Q_TEAM",
+      "parentId": "A3_D1",
+      "type": "question",
+      "text": "You were thinking in terms of the team. Was there a moment today where you could have gone faster alone — but chose to stay in sync with the group instead?",
+      "options": ["Yes — I slowed down to bring someone along", "Yes — I shared context I could have kept to myself", "Not exactly — I worked with the team but mostly on my own tasks", "I don't think there was a real choice point like that today"],
+      "target": null,
+      "signal": null
+    },
+    {
+      "id": "A3_D2_TEAM",
+      "parentId": "A3_Q_TEAM",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=Yes — I slowed down to bring someone along:A3_R_ALTRO",
+        "answer=Yes — I shared context I could have kept to myself:A3_R_ALTRO",
+        "answer=Not exactly — I worked with the team but mostly on my own tasks:A3_R_MID",
+        "answer=I don't think there was a real choice point like that today:A3_R_MID"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A3_Q_BEYOND",
+      "parentId": "A3_D1",
+      "type": "question",
+      "text": "You thought about the person on the other end of your work. In what way?",
+      "options": ["I made a decision specifically with their needs in mind", "I caught myself defaulting to what was easy for me, then course-corrected", "It was more of a background thought — they were present but not shaping my choices", "I thought about them but wasn't sure how to act on it"],
+      "target": null,
+      "signal": null
+    },
+    {
+      "id": "A3_D2_BEYOND",
+      "parentId": "A3_Q_BEYOND",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=I made a decision specifically with their needs in mind:A3_R_ALTRO",
+        "answer=I caught myself defaulting to what was easy for me, then course-corrected:A3_R_ALTRO",
+        "answer=It was more of a background thought — they were present but not shaping my choices:A3_R_MID",
+        "answer=I thought about them but wasn't sure how to act on it:A3_R_MID"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A3_Q2",
+      "parentId": null,
+      "type": "question",
+      "text": "Last question on this. Did today feel meaningful — like it connected to something beyond just completing tasks?",
+      "options": ["Yes — I can trace a line from today to something that matters", "Somewhat — in flashes, but it slipped away", "Not really — today was about getting through it", "I haven't thought about it that way before"],
+      "target": null,
+      "signal": null
+    },
+    {
+      "id": "A3_D3",
+      "parentId": "A3_Q2",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=Yes — I can trace a line from today to something that matters:A3_R_ALTRO",
+        "answer=Somewhat — in flashes, but it slipped away:A3_R_MID",
+        "answer=Not really — today was about getting through it:A3_R_SELF",
+        "answer=I haven't thought about it that way before:A3_R_MID"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A3_R_ALTRO",
+      "parentId": null,
+      "type": "reflection",
+      "text": "You moved outside your own frame today — at least once. That's not nothing. Maslow's later work argued that the most resilient people aren't those with the most self-discipline or talent; they're the ones who found a way to care about something beyond themselves. You touched that today.",
+      "options": [],
+      "target": "A3_Q2",
+      "signal": "radius:altrocentric"
+    },
+    {
+      "id": "A3_R_MID",
+      "parentId": null,
+      "type": "reflection",
+      "text": "You're somewhere in the middle — aware of others, but today the gravitational pull was mostly inward. That's not a failure; it's information. The question is whether that's how you want tomorrow to feel too.",
+      "options": [],
+      "target": "A3_Q2",
+      "signal": "radius:middle"
+    },
+    {
+      "id": "A3_R_SELF",
+      "parentId": null,
+      "type": "reflection",
+      "text": "Today was about survival — yours. And some days just are. But worth noticing: when our radius collapses to just ourselves, the work feels heavier, not lighter. Other people aren't a distraction from meaning. Sometimes they're the whole source of it.",
+      "options": [],
+      "target": "A3_Q2",
+      "signal": "radius:self_centric"
+    },
+
+    {
+      "id": "SUMMARY",
+      "parentId": null,
+      "type": "summary",
+      "text": "Here's what today looked like through this conversation:\n\nOn agency: {locus.summary}\n\nOn contribution: {orientation.summary}\n\nOn connection: {radius.summary}\n\nOne thing worth carrying into tomorrow: {tomorrow_prompt}",
+      "options": [],
+      "target": "END",
+      "signal": null,
+      "summary_logic": {
+        "locus": {
+          "internal": "You stayed in contact with your own choices — even when things were hard. That's agency.",
+          "external": "Today, circumstances had a lot of pull on you. Tomorrow, try to find one moment where you consciously choose your response.",
+          "mixed": "You showed up with some agency and gave some of it away. Both are worth knowing."
+        },
+        "orientation": {
+          "contribution": "You gave something today — probably more than you'll be credited for. That matters.",
+          "entitlement": "You were tracking the ledger today — what came in vs. what went out. Try flipping that lens tomorrow.",
+          "neutral": "You held your role. Tomorrow there's a question of whether you want to reach a little further."
+        },
+        "radius": {
+          "altrocentric": "You let other people into your frame today. That's the widest kind of thinking.",
+          "middle": "You were aware of others but mostly operating for yourself. Tomorrow you might test what changes when you start with them.",
+          "self_centric": "Today was an inward day. That happens. The question is whether tomorrow can have at least one outward moment."
+        },
+        "tomorrow_prompts": {
+          "internal+contribution+altrocentric": "You're already doing the work. Tomorrow: go deeper — find the thing that's hardest to give and give it.",
+          "external+entitlement+self_centric": "Tomorrow, try this: before thinking about what today owes you — ask what one person around you actually needs.",
+          "default": "Find one moment tomorrow where you notice your own agency. Just one. That's enough."
+        }
+      }
+    },
+
+    {
+      "id": "END",
+      "parentId": "SUMMARY",
+      "type": "end",
+      "text": "See you tomorrow.",
+      "options": [],
+      "target": null,
+      "signal": null
+    }
+  ]
+}
